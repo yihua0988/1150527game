@@ -27,6 +27,33 @@
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 	<meta name="mobile-web-app-capable" content="yes">
 	<meta name="theme-color" content="#0d1117">
+	<meta property="og:locale" content="zh_TW">
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "VideoGame",
+	  "name": "韭菜大冒險：大盤全面跌停",
+	  "url": "https://yihua0988.github.io/1150527game/",
+	  "image": "https://yihua0988.github.io/1150527game/title.png",
+	  "description": "化身堅強韭菜在綠K線追擊下閃避求生！撿紅利、喚外資的硬核股市主題網頁彈幕生存遊戲。",
+	  "genre": ["Action", "Survival", "Arcade"],
+	  "gamePlatform": "Web Browser",
+	  "applicationCategory": "Game",
+	  "operatingSystem": "All",
+	  "inLanguage": "zh-TW",
+	  "offers": {
+		"@type": "Offer",
+		"price": "0",
+		"priceCurrency": "TWD"
+	  },
+	  "author": {
+		"@type": "Person",
+		"@id": "https://yihua0988.github.io/#person",
+		"name": "洪益華",
+		"url": "https://yihua0988.github.io/"
+	  }
+	}
+	</script>
 
 	<link rel="stylesheet" href="bootstrap.min.css">
 	<link rel="stylesheet" href="css/all.min.css">
@@ -136,7 +163,7 @@
 </head>
 <body>
 
-    <video id="bg-video" src="bg_battle.mp4" autoplay loop muted playsinline></video>
+    <video id="bg-video" src="bg_battle.mp4" preload="none" loop muted playsinline></video>
 
     <canvas id="gameCanvas"></canvas>
 
@@ -151,24 +178,25 @@
         </div>
 
         <div id="start-screen" class="interactive w-100" style="position: absolute; bottom: 4vh; left: 0; display: flex; flex-direction: column; align-items: center;">
-            <div class="glass-panel p-4 p-md-5 text-center shadow-lg">
-                <div class="text-light text-start mx-auto mb-3 text-15x-md" style="line-height: 1.5; max-width: 800px; padding: 15px; border-left: 4px solid #00ff00; background: rgba(0,255,0,0.1);">
-                    大盤遭降維打擊，綠K線突變噬血巨獸！撿紅利、喚外資，用肉身硬扛宇宙級股災，活下去！
-                </div>
-                <p class="text-warning fw-bold mb-3 text-15x-lg blink-anim"><i class="fa-solid fa-computer-mouse"></i> 點擊畫面拖曳逃命！</p>
-                <button id="start-btn" class="btn btn-success fw-bold shadow btn-15x">
-                    <i class="fa-solid fa-play"></i> 點擊開始
-                </button>
-            </div>
-            <div class="dev-footer text-15x-sm mt-2">[獨立開發:yihua0988]</div>
-        </div>
+			<div class="glass-panel p-4 p-md-5 text-center shadow-lg">
+				<h1 class="visually-hidden">韭菜大冒險：大盤全面跌停</h1>
+				<div class="text-light text-start mx-auto mb-3 text-15x-md" style="line-height: 1.5; max-width: 800px; padding: 15px; border-left: 4px solid #00ff00; background: rgba(0,255,0,0.1);">
+					大盤遭降維打擊，綠K線突變噬血巨獸！撿紅利、喚外資，用肉身硬扛宇宙級股災，活下去！
+				</div>
+				<p class="text-warning fw-bold mb-3 text-15x-lg blink-anim"><i class="fa-solid fa-computer-mouse"></i> 點擊畫面拖曳逃命！</p>
+				<button id="start-btn" class="btn btn-success fw-bold shadow btn-15x">
+					<i class="fa-solid fa-play"></i> 點擊開始
+				</button>
+			</div>
+			<div class="dev-footer text-15x-sm mt-2">[獨立開發:yihua0988]</div>
+		</div>
 
         <div id="gameover-screen" class="interactive w-100" style="display: none; position: absolute; top: 0; left: 0; height: 100dvh; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); overflow-y: auto; z-index: 100;">
             <div class="d-flex flex-column justify-content-center align-items-center w-100 py-4" style="min-height: 100dvh;">
                 
-                <h1 class="fw-bold text-success mb-3 text-15x-title" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.9);">
+                <h2 class="fw-bold text-success mb-3 text-15x-title" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.9);">
                     <i class="fa-solid fa-skull-crossbones"></i> 跌停斷頭！
-                </h1>
+                </h2>
                 
                 <div class="card bg-dark text-white border-secondary mx-auto mb-3 shadow-lg card-15x">
                     <div class="card-header bg-danger text-white fw-bold py-2 text-15x-md text-center">
